@@ -312,11 +312,11 @@
 
 <script>
   // 1. Cấu hình Google Sheet & Google Apps Script Web App
-  const CCCD = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1RrurO8';
-  const CCCD = ''; // Để trống để lấy tab đầu tiên; hoặc điền tên tab cụ thể nếu cần
-  const APPS_SCRIPT_URL = 'CCCC'; // Dán URL Web App Google Apps Script vào đây để ghi thẳng về cột K
+  const SHEET_ID = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1RrurO8';
+  const SHEET_NAME = 'CCCD'; // Để trống để lấy tab đầu tiên; hoặc điền tên tab cụ thể nếu cần
+  const APPS_SCRIPT_URL = ''; // Dán URL Web App Google Apps Script vào đây để ghi thẳng về cột K
 
-  const LOCAL_CACHE_KEY = `cbt_done_map_${CCCD}`;
+  const LOCAL_CACHE_KEY = `cbt_done_map_${SHEET_ID}`;
   let records = [];
   let selectedCbt = 'ALL';
   let statusFilter = 'ALL';
