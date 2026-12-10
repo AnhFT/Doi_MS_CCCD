@@ -312,11 +312,11 @@
 
 <script>
   // 1. Cấu hình Google Sheet & Google Apps Script Web App
-  const SHEET_ID = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1RrurO8';
-  const SHEET_NAME = 'CCCD'; // Để trống để lấy tab đầu tiên; hoặc điền tên tab cụ thể nếu cần
-  const APPS_SCRIPT_URL = ''; // Dán URL Web App Google Apps Script vào đây để ghi thẳng về cột K
+  const SHEET_ID = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1Rrur08';
+  const SHEET_NAME = 'CCCD'; // Tên tab cần đọc; để trống '' nếu muốn đọc sheet đầu tiên
+  const APPS_SCRIPT_URL = ''; // Dán URL Web App Google Apps Script vào đây để ghi thẳng vào cột Đã xử lý
 
-  const LOCAL_CACHE_KEY = `cbt_done_map_${SHEET_ID}`;
+  const LOCAL_CACHE_KEY = `cbt_done_map_${SHEET_ID}_${SHEET_NAME || 'default'}`;
   let records = [];
   let selectedCbt = 'ALL';
   let statusFilter = 'ALL';
@@ -357,6 +357,23 @@
     return `${norm(r.soBhxh)}|${norm(r.hoTen)}|${norm(r.ngaySinh)}`;
   }
 
+  function isHeaderRow(row) {
+    const c = row.c || [];
+    const v0 = norm(parseCell(c[0]));
+    const v1 = norm(parseCell(c[1]));
+    const v2 = norm(parseCell(c[2]));
+    const v7 = norm(parseCell(c[7]));
+    const v9 = norm(parseCell(c[9]));
+    return (
+      v0 === 'madvi' ||
+      v0 === '_file_nguon' ||
+      v1 === 'sobhxh' ||
+      v2 === 'hoten' ||
+      v7 === 'cbt' ||
+      v9 === 'cbt'
+    );
+  }
+
   function loadSheetData() {
     document.getElementById('syncStatus').textContent = '⏳ Đang đồng bộ Sheet...';
     const sheetParam = SHEET_NAME ? `&sheet=${encodeURIComponent(SHEET_NAME)}` : '';
@@ -372,9 +389,14 @@
         if (!match) throw new Error('Không đọc được phản hồi từ Google Sheet');
         const json = JSON.parse(match[1]);
         const cols = (json.table.cols || []).map(c => norm(c.label || c.id));
-        const rows = json.table.rows || [];
+        const rawRows = json.table.rows || [];
 
-        // Tự nhận diện có cột _File_Nguon / _Sheet ở đầu hay bắt đầu từ maDvi
+        // Loại bỏ dòng tiêu đề nếu có
+        const dataRows = rawRows.filter((row, idx) => {
+          if (idx === 0 && isHeaderRow(row)) return false;
+          return true;
+        });
+
         const hasMetaPrefix = cols[0] === '_file_nguon' || cols[1] === '_sheet';
         const idxMaDvi = hasMetaPrefix ? 2 : 0;
         const idxBhxh = hasMetaPrefix ? 3 : 1;
@@ -386,11 +408,10 @@
         const idxCbt = hasMetaPrefix ? 9 : 7;
         const idxDone = hasMetaPrefix ? 10 : 8;
 
-        records = rows
-          .map((row, i) => {
+        records = dataRows
+          .map(row => {
             const c = row.c || [];
             const rec = {
-              stt: i + 1,
               maDvi: parseCell(c[idxMaDvi]),
               soBhxh: parseCell(c[idxBhxh]),
               hoTen: parseCell(c[idxHoTen]),
@@ -409,7 +430,12 @@
             }
             return rec;
           })
-          .filter(r => r.soBhxh || r.hoTen || r.soCmnd);
+          .filter(r => {
+            if (!r.soBhxh && !r.hoTen && !r.soCmnd) return false;
+            if (norm(r.soBhxh) === 'sobhxh' || norm(r.hoTen) === 'hoten' || norm(r.cbt) === 'cbt') return false;
+            return true;
+          })
+          .map((r, i) => ({ ...r, stt: i + 1 }));
 
         document.getElementById('syncStatus').textContent = `✅ Đã tải ${records.length.toLocaleString()} hồ sơ`;
         renderDashboard();
@@ -437,22 +463,16 @@
     renderTable();
   }
 
-  const dataRows = rows.filter((row, i) => {
-  if (i !== 0) return true;
-  const c0 = norm(parseCell(row.c && row.c[0]));
-  const c1 = norm(parseCell(row.c && row.c[1]));
-  const cbtColIdx = (c0 === '_file_nguon' || c1 === '_sheet') ? 9 : 7;
-  const cCbt = norm(parseCell(row.c && row.c[cbtColIdx]));
-  return !(c0 === 'madvi' || c0 === '_file_nguon' || c1 === 'sobhxh' || cCbt === 'cbt');
-});
-   const map = {};
-records.forEach(r => {
-  const cbtName = String(r.cbt || '').trim();
-  if (!cbtName || norm(cbtName) === 'cbt') return;
-  if (!map[cbtName]) map[cbtName] = { name: cbtName, total: 0, done: 0 };
-  map[cbtName].total += 1;
-  if (r.isDone) map[cbtName].done += 1;
-});
+  function renderCbtCards() {
+    const map = {};
+    records.forEach(r => {
+      const cbtName = String(r.cbt || '').trim();
+      if (!cbtName || norm(cbtName) === 'cbt') return;
+      if (!map[cbtName]) map[cbtName] = { name: cbtName, total: 0, done: 0 };
+      map[cbtName].total += 1;
+      if (r.isDone) map[cbtName].done += 1;
+    });
+
     const list = Object.values(map).sort((a, b) => b.total - a.total);
     const grid = document.getElementById('cbtGrid');
     grid.innerHTML = list.map(item => {
@@ -513,9 +533,9 @@ records.forEach(r => {
     }
 
     const slice = filtered.slice(0, maxDisplay);
-    tbody.innerHTML = slice.map(r => `
+    tbody.innerHTML = slice.map((r, idx) => `
       <tr class="${r.isDone ? 'row-done' : ''}">
-        <td>${r.stt}</td>
+        <td>${idx + 1}</td>
         <td>${r.maDvi}</td>
         <td><b>${r.soBhxh}</b></td>
         <td><b>${r.hoTen}</b></td>
@@ -581,8 +601,8 @@ records.forEach(r => {
     const headers = ['STT', 'maDvi', 'soBhxh', 'hoTen', 'gioiTinh', 'ngaySinh', 'diaChiLh', 'soCmnd', 'CBT', 'Đã xử lý'];
     const csvLines = [
       headers.join(','),
-      ...rows.map(r => [
-        r.stt, r.maDvi, r.soBhxh, r.hoTen, r.gioiTinh, r.ngaySinh, r.diaChiLh, r.soCmnd, r.cbt,
+      ...rows.map((r, i) => [
+        i + 1, r.maDvi, r.soBhxh, r.hoTen, r.gioiTinh, r.ngaySinh, r.diaChiLh, r.soCmnd, r.cbt,
         r.isDone ? 'Đã xử lý' : ''
       ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','))
     ];
