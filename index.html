@@ -14,30 +14,32 @@
       --emerald-bg: #ecfdf5;
       --amber: #d97706;
       --amber-bg: #fef3c7;
+      --indigo: #4f46e5;
+      --indigo-bg: #eef2ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
     }
 
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--text); }
-    .container { max-width: 1280px; margin: 0 auto; }
+    body { margin: 0; padding: 20px 16px; background: var(--bg); color: var(--text); }
+    .container { max-width: 1440px; margin: 0 auto; }
 
     /* Top Bar */
     .topbar {
       background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
       border: 1px solid #bae6fd;
       border-radius: 16px;
-      padding: 20px 24px;
+      padding: 18px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 4px 16px rgba(2, 132, 199, 0.06);
     }
-    .topbar h1 { margin: 0; font-size: 21px; font-weight: 800; color: var(--primary-dark); }
+    .topbar h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--primary-dark); }
     .topbar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
     .sync-pill {
       background: #ffffff;
@@ -52,20 +54,20 @@
     /* KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.4px; }
-    .kpi-value { font-size: 28px; font-weight: 800; margin: 8px 0 4px; }
-    .kpi-sub { font-size: 12.5px; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 800; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
     .text-primary { color: var(--primary); }
     .text-emerald { color: var(--emerald); }
     .text-amber { color: var(--amber); }
@@ -76,7 +78,7 @@
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .progress-fill {
       height: 100%;
@@ -85,35 +87,69 @@
       transition: width 0.25s ease;
     }
 
-    /* Panel */
+    /* Two-column Workspace: Left CBT Sidebar, Center/Right Table Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
+    .sidebar-panel {
+      margin-bottom: 0;
+      position: sticky;
+      top: 16px;
+    }
+    .main-panel {
+      margin-bottom: 0;
+      min-width: 0;
+    }
+
     .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
-    .panel-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .panel-title { font-size: 15.5px; font-weight: 700; margin: 0; }
 
-    /* CBT Scorecard Chips */
-    .cbt-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
+    .cbt-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      outline: none;
     }
+    .cbt-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1); }
+
+    /* CBT Scorecard List on Left */
+    .cbt-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 68vh;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .cbt-grid::-webkit-scrollbar { width: 6px; }
+    .cbt-grid::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
     .cbt-card {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 11px 13px;
       background: #f8fafc;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -124,25 +160,25 @@
       background: #e0f2fe;
       box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15);
     }
-    .cbt-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .cbt-name { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; }
     .cbt-stats { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
 
     /* Controls */
     .controls-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .search-box {
       flex: 1;
-      min-width: 260px;
-      padding: 11px 14px;
+      min-width: 240px;
+      padding: 10px 14px;
       border: 1.5px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
     }
     .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12); }
@@ -161,18 +197,35 @@
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
     .btn {
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
       border: 1px solid transparent;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .btn-export { background: var(--emerald); color: #fff; }
     .btn-export:hover { background: #047857; }
+    .btn-cbt-export { background: var(--indigo); color: #fff; }
+    .btn-cbt-export:hover { background: #4338ca; }
     .btn-outline { background: #fff; border-color: #cbd5e1; color: var(--text); }
     .btn-outline:hover { background: #f8fafc; }
+
+    .active-scope-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
 
     /* Table */
     .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
@@ -220,6 +273,18 @@
       z-index: 999;
       box-shadow: 0 8px 20px rgba(0,0,0,0.18);
     }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-panel {
+        position: static;
+      }
+      .cbt-grid {
+        max-height: 320px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -260,51 +325,62 @@
     </div>
   </div>
 
-  <!-- CBT Progress -->
-  <div class="panel">
-    <div class="panel-header">
-      <h2 class="panel-title">👩‍💼 Tiến độ theo từng Cán bộ Thu (CBT)</h2>
-      <button class="btn btn-outline" onclick="selectCbt('ALL')">Xem tất cả CBT</button>
-    </div>
-    <div class="cbt-grid" id="cbtGrid"></div>
-  </div>
-
-  <!-- Search & Table -->
-  <div class="panel">
-    <div class="controls-row">
-      <input type="text" id="searchInput" class="search-box"
-        placeholder="Tìm theo số BHXH, họ tên, số CMND/CCCD, mã đơn vị, tên CBT..." oninput="renderTable()" />
-
-      <div class="filter-group">
-        <button class="chip active" id="stALL" onclick="setStatusFilter('ALL')">Tất cả</button>
-        <button class="chip" id="stTODO" onclick="setStatusFilter('TODO')">Chưa xử lý</button>
-        <button class="chip" id="stDONE" onclick="setStatusFilter('DONE')">Đã xử lý</button>
-        <button class="btn btn-export" onclick="exportCsv()">📥 Xuất CSV</button>
+  <!-- Main Workspace: Left CBT Sidebar + Center/Right Data Table -->
+  <div class="workspace-grid">
+    <!-- Left Column: CBT Progress -->
+    <aside class="panel sidebar-panel">
+      <div class="panel-header">
+        <h2 class="panel-title">👩‍💼 Cán bộ Thu (CBT)</h2>
+        <button class="btn btn-outline" onclick="selectCbt('ALL')">Tất cả</button>
       </div>
-    </div>
+      <input type="text" id="cbtSearchInput" class="cbt-search"
+        placeholder="Lọc nhanh tên CBT..." oninput="renderCbtCards()" />
+      <div class="cbt-grid" id="cbtGrid"></div>
+    </aside>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>STT</th>
-            <th>Mã đơn vị</th>
-            <th>Số BHXH</th>
-            <th>Họ và tên</th>
-            <th>Giới tính</th>
-            <th>Ngày sinh</th>
-            <th>Địa chỉ LH</th>
-            <th>Số CMND/CCCD</th>
-            <th>CBT</th>
-            <th style="text-align:center;">Đã xử lý</th>
-            <th>Trạng thái</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">Đang tải dữ liệu từ Google Sheet...</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <!-- Right/Center Column: Search, Actions & Table -->
+    <main class="panel main-panel">
+      <div class="controls-row">
+        <input type="text" id="searchInput" class="search-box"
+          placeholder="Tìm theo số BHXH, họ tên, số CMND/CCCD, mã đơn vị, tên CBT..." oninput="renderTable()" />
+
+        <div class="filter-group">
+          <button class="chip active" id="stALL" onclick="setStatusFilter('ALL')">Tất cả</button>
+          <button class="chip" id="stTODO" onclick="setStatusFilter('TODO')">Chưa xử lý</button>
+          <button class="chip" id="stDONE" onclick="setStatusFilter('DONE')">Đã xử lý</button>
+          <button class="btn btn-cbt-export" id="btnExportCbt" onclick="exportCbtResultsCsv()">📋 Xuất kết quả CBT</button>
+          <button class="btn btn-export" onclick="exportCsv()">📥 Xuất CSV</button>
+        </div>
+      </div>
+
+      <div class="active-scope-bar">
+        <div id="scopeSummary">Đang xem: <b>Tất cả CBT</b></div>
+        <div id="matchCountText" style="color:var(--muted);">0 hồ sơ</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Mã đơn vị</th>
+              <th>Số BHXH</th>
+              <th>Họ và tên</th>
+              <th>Giới tính</th>
+              <th>Ngày sinh</th>
+              <th>Địa chỉ LH</th>
+              <th>Số CMND/CCCD</th>
+              <th>CBT</th>
+              <th style="text-align:center;">Đã xử lý</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">Đang tải dữ liệu từ Google Sheet...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
   </div>
 </div>
 
@@ -312,7 +388,7 @@
 
 <script>
   // 1. Cấu hình Google Sheet & Google Apps Script Web App
-  const SHEET_ID = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1RrurO8';
+  const SHEET_ID = '15YQ1o8iDEFg-EtKDscH3YTOsp8TVfWD579xb1Rrur08';
   const SHEET_NAME = 'CCCD'; // Tên tab cần đọc; để trống '' nếu muốn đọc sheet đầu tiên
   const APPS_SCRIPT_URL = ''; // Dán URL Web App Google Apps Script vào đây để ghi thẳng vào cột Đã xử lý
 
@@ -391,7 +467,6 @@
         const cols = (json.table.cols || []).map(c => norm(c.label || c.id));
         const rawRows = json.table.rows || [];
 
-        // Loại bỏ dòng tiêu đề nếu có
         const dataRows = rawRows.filter((row, idx) => {
           if (idx === 0 && isHeaderRow(row)) return false;
           return true;
@@ -473,13 +548,22 @@
       if (r.isDone) map[cbtName].done += 1;
     });
 
-    const list = Object.values(map).sort((a, b) => b.total - a.total);
+    const cbtFilterText = norm((document.getElementById('cbtSearchInput') || {}).value || '');
+    const list = Object.values(map)
+      .filter(item => !cbtFilterText || norm(item.name).includes(cbtFilterText))
+      .sort((a, b) => b.total - a.total);
+
     const grid = document.getElementById('cbtGrid');
+    if (!list.length) {
+      grid.innerHTML = `<div style="text-align:center; padding:16px; color:var(--muted); font-size:13px;">Không tìm thấy CBT phù hợp.</div>`;
+      return;
+    }
+
     grid.innerHTML = list.map(item => {
       const pct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
       const activeClass = selectedCbt === item.name ? 'active' : '';
       return `
-        <div class="cbt-card ${activeClass}" onclick="selectCbt('${item.name.replace(/'/g, "\\'")}')">
+        <div class="cbt-card ${activeClass}" onclick="selectCbt('${item.name.replace(/'/g, "\'")}')">
           <div class="cbt-name">
             <span>${item.name}</span>
             <span>${pct}%</span>
@@ -522,10 +606,27 @@
     });
   }
 
+  function updateScopeBanner(filteredCount) {
+    const scopeEl = document.getElementById('scopeSummary');
+    const countEl = document.getElementById('matchCountText');
+    const btnCbt = document.getElementById('btnExportCbt');
+
+    if (selectedCbt !== 'ALL') {
+      scopeEl.innerHTML = `Đang xem kết quả của CBT: <b style="color:var(--primary-dark);">${selectedCbt}</b>`;
+      btnCbt.textContent = `📋 Xuất kết quả CBT (${selectedCbt})`;
+    } else {
+      scopeEl.innerHTML = `Đang xem: <b>Tất cả CBT</b> (chọn 1 thẻ CBT bên trái để xuất riêng theo CBT)`;
+      btnCbt.textContent = `📋 Xuất kết quả CBT`;
+    }
+    countEl.textContent = `${filteredCount.toLocaleString()} hồ sơ`;
+  }
+
   function renderTable() {
     const filtered = getFilteredRecords();
     const tbody = document.getElementById('tableBody');
     const maxDisplay = 200;
+
+    updateScopeBanner(filtered.length);
 
     if (!filtered.length) {
       tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:24px; color:#64748b;">Không có hồ sơ phù hợp.</td></tr>`;
@@ -546,7 +647,7 @@
         <td>${r.cbt}</td>
         <td style="text-align:center;">
           <input type="checkbox" class="check-done" ${r.isDone ? 'checked' : ''}
-            onchange="toggleDone('${r.key.replace(/'/g, "\\'")}', this.checked)" />
+            onchange="toggleDone('${r.key.replace(/'/g, "\'")}', this.checked)" />
         </td>
         <td>
           ${r.isDone
@@ -557,7 +658,7 @@
     `).join('');
 
     if (filtered.length > maxDisplay) {
-      tbody.innerHTML += `<tr><td colspan="11" style="text-align:center; padding:12px; color:#64748b;">Đang hiển thị ${maxDisplay} / ${filtered.length.toLocaleString()} hồ sơ khớp. Hãy lọc theo CBT hoặc nhập từ khóa để thu hẹp.</td></tr>`;
+      tbody.innerHTML += `<tr><td colspan="11" style="text-align:center; padding:12px; color:#64748b;">Đang hiển thị ${maxDisplay} / ${filtered.toLocaleString()} hồ sơ khớp. Hãy lọc theo CBT hoặc nhập từ khóa để thu hẹp.</td></tr>`;
     }
   }
 
@@ -596,21 +697,51 @@
       .catch(() => showToast('Đã lưu cục bộ; kiểm tra lại kết nối Apps Script'));
   }
 
-  function exportCsv() {
-    const rows = getFilteredRecords();
+  function downloadCsvFile(rows, filenamePrefix) {
     const headers = ['STT', 'maDvi', 'soBhxh', 'hoTen', 'gioiTinh', 'ngaySinh', 'diaChiLh', 'soCmnd', 'CBT', 'Đã xử lý'];
     const csvLines = [
       headers.join(','),
       ...rows.map((r, i) => [
         i + 1, r.maDvi, r.soBhxh, r.hoTen, r.gioiTinh, r.ngaySinh, r.diaChiLh, r.soCmnd, r.cbt,
-        r.isDone ? 'Đã xử lý' : ''
+        r.isDone ? 'Đã xử lý' : 'Chưa xử lý'
       ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','))
     ];
-    const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csvLines.join('
+')], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `dashboard_cbt_${new Date().toISOString().slice(0, 10)}.csv`;
+    link.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10)}.csv`;
     link.click();
+  }
+
+  function exportCbtResultsCsv() {
+    if (selectedCbt === 'ALL') {
+      showToast('Hãy chọn một thẻ CBT ở cột bên trái trước khi xuất kết quả CBT');
+      return;
+    }
+    const q = norm(document.getElementById('searchInput').value);
+    const cbtRows = records.filter(r => {
+      if (r.cbt !== selectedCbt) return false;
+      if (statusFilter === 'DONE' && !r.isDone) return false;
+      if (statusFilter === 'TODO' && r.isDone) return false;
+      if (!q) return true;
+      const hay = norm(`${r.maDvi} ${r.soBhxh} ${r.hoTen} ${r.soCmnd} ${r.cbt} ${r.diaChiLh}`);
+      return hay.includes(q);
+    });
+
+    if (!cbtRows.length) {
+      showToast(`CBT "${selectedCbt}" không có hồ sơ nào theo bộ lọc hiện tại`);
+      return;
+    }
+
+    const slug = norm(selectedCbt).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'cbt';
+    downloadCsvFile(cbtRows, `ket_qua_cbt_${slug}`);
+    showToast(`Đã xuất ${cbtRows.length} hồ sơ của CBT "${selectedCbt}"`);
+  }
+
+  function exportCsv() {
+    const rows = getFilteredRecords();
+    downloadCsvFile(rows, 'dashboard_cbt');
   }
 
   window.onload = loadSheetData;
