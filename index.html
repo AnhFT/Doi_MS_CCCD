@@ -410,6 +410,14 @@
     return String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
   }
 
+  function escapeHtml(v) {
+    return String(v || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function parseCell(cell) {
     if (!cell) return '';
     if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
@@ -518,7 +526,7 @@
       .catch(err => {
         document.getElementById('syncStatus').textContent = '❌ Lỗi tải dữ liệu';
         document.getElementById('tableBody').innerHTML =
-          `<tr><td colspan="11" style="text-align:center; padding:24px; color:#dc2626;">Lỗi kết nối Google Sheet: ${err.message}</td></tr>`;
+          `<tr><td colspan="11" style="text-align:center; padding:24px; color:#dc2626;">Lỗi kết nối Google Sheet: ${escapeHtml(err.message)}</td></tr>`;
       });
   }
 
@@ -563,9 +571,9 @@
       const pct = item.total > 0 ? Math.round((item.done / item.total) * 100) : 0;
       const activeClass = selectedCbt === item.name ? 'active' : '';
       return `
-        <div class="cbt-card ${activeClass}" onclick="selectCbt('${item.name.replace(/'/g, "\'")}')">
+        <div class="cbt-card ${activeClass}" data-cbt="${escapeHtml(item.name)}" onclick="selectCbt(this.dataset.cbt)">
           <div class="cbt-name">
-            <span>${item.name}</span>
+            <span>${escapeHtml(item.name)}</span>
             <span>${pct}%</span>
           </div>
           <div class="cbt-stats">
@@ -612,7 +620,7 @@
     const btnCbt = document.getElementById('btnExportCbt');
 
     if (selectedCbt !== 'ALL') {
-      scopeEl.innerHTML = `Đang xem kết quả của CBT: <b style="color:var(--primary-dark);">${selectedCbt}</b>`;
+      scopeEl.innerHTML = `Đang xem kết quả của CBT: <b style="color:var(--primary-dark);">${escapeHtml(selectedCbt)}</b>`;
       btnCbt.textContent = `📋 Xuất kết quả CBT (${selectedCbt})`;
     } else {
       scopeEl.innerHTML = `Đang xem: <b>Tất cả CBT</b> (chọn 1 thẻ CBT bên trái để xuất riêng theo CBT)`;
@@ -637,17 +645,17 @@
     tbody.innerHTML = slice.map((r, idx) => `
       <tr class="${r.isDone ? 'row-done' : ''}">
         <td>${idx + 1}</td>
-        <td>${r.maDvi}</td>
-        <td><b>${r.soBhxh}</b></td>
-        <td><b>${r.hoTen}</b></td>
-        <td>${r.gioiTinh}</td>
-        <td>${r.ngaySinh}</td>
-        <td>${r.diaChiLh}</td>
-        <td>${r.soCmnd}</td>
-        <td>${r.cbt}</td>
+        <td>${escapeHtml(r.maDvi)}</td>
+        <td><b>${escapeHtml(r.soBhxh)}</b></td>
+        <td><b>${escapeHtml(r.hoTen)}</b></td>
+        <td>${escapeHtml(r.gioiTinh)}</td>
+        <td>${escapeHtml(r.ngaySinh)}</td>
+        <td>${escapeHtml(r.diaChiLh)}</td>
+        <td>${escapeHtml(r.soCmnd)}</td>
+        <td>${escapeHtml(r.cbt)}</td>
         <td style="text-align:center;">
-          <input type="checkbox" class="check-done" ${r.isDone ? 'checked' : ''}
-            onchange="toggleDone('${r.key.replace(/'/g, "\'")}', this.checked)" />
+          <input type="checkbox" class="check-done" data-key="${escapeHtml(r.key)}" ${r.isDone ? 'checked' : ''}
+            onchange="toggleDone(this.dataset.key, this.checked)" />
         </td>
         <td>
           ${r.isDone
@@ -706,8 +714,7 @@
         r.isDone ? 'Đã xử lý' : 'Chưa xử lý'
       ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(','))
     ];
-    const blob = new Blob(['﻿' + csvLines.join('
-')], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = `${filenamePrefix}_${new Date().toISOString().slice(0, 10)}.csv`;
