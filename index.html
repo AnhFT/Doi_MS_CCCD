@@ -437,14 +437,22 @@
     renderTable();
   }
 
-  function renderCbtCards() {
-    const map = {};
-    records.forEach(r => {
-      if (!map[r.cbt]) map[r.cbt] = { name: r.cbt, total: 0, done: 0 };
-      map[r.cbt].total += 1;
-      if (r.isDone) map[r.cbt].done += 1;
-    });
-
+  const dataRows = rows.filter((row, i) => {
+  if (i !== 0) return true;
+  const c0 = norm(parseCell(row.c && row.c[0]));
+  const c1 = norm(parseCell(row.c && row.c[1]));
+  const cbtColIdx = (c0 === '_file_nguon' || c1 === '_sheet') ? 9 : 7;
+  const cCbt = norm(parseCell(row.c && row.c[cbtColIdx]));
+  return !(c0 === 'madvi' || c0 === '_file_nguon' || c1 === 'sobhxh' || cCbt === 'cbt');
+});
+   const map = {};
+records.forEach(r => {
+  const cbtName = String(r.cbt || '').trim();
+  if (!cbtName || norm(cbtName) === 'cbt') return;
+  if (!map[cbtName]) map[cbtName] = { name: cbtName, total: 0, done: 0 };
+  map[cbtName].total += 1;
+  if (r.isDone) map[cbtName].done += 1;
+});
     const list = Object.values(map).sort((a, b) => b.total - a.total);
     const grid = document.getElementById('cbtGrid');
     grid.innerHTML = list.map(item => {
