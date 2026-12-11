@@ -666,7 +666,7 @@
     `).join('');
 
     if (filtered.length > maxDisplay) {
-      tbody.innerHTML += `<tr><td colspan="11" style="text-align:center; padding:12px; color:#64748b;">Đang hiển thị ${maxDisplay} / ${filtered.toLocaleString()} hồ sơ khớp. Hãy lọc theo CBT hoặc nhập từ khóa để thu hẹp.</td></tr>`;
+      tbody.innerHTML += `<tr><td colspan="11" style="text-align:center; padding:12px; color:#64748b;">Đang hiển thị ${maxDisplay} / ${filtered.length.toLocaleString()} hồ sơ khớp. Hãy lọc theo CBT hoặc nhập từ khóa để thu hẹp.</td></tr>`;
     }
   }
 
